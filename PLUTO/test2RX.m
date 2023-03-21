@@ -6,7 +6,7 @@ clc;
 sps = 8;
 symbolRate = 1000000;
 Fs = sps * symbolRate;
-numPackets = 20;
+numPackets = 10;
 
 % Create a Pluto SDR receiver object
 %Gain source, specified as one of the following: 
@@ -18,7 +18,7 @@ plutoRx = sdrrx( 'Pluto',...
     'RadioID','usb:0', ...
     'CenterFrequency',2.45e9, ...
     'GainSource','AGC Fast Attack', ...
-    'SamplesPerFrame', 1000000, ...
+    'SamplesPerFrame', 1536000, ...
     'OutputDataType', 'double', ...
     'BasebandSampleRate', Fs);
 
@@ -29,14 +29,14 @@ plutoRx = sdrrx( 'Pluto',...
 release(plutoRx);
 disp('Starting Bluetooth Low Energy Receiver');
 
-for i=1:numPackets
-    tic;
-    receivedWaveform = plutoRx();
-    pause(0.1);
-    receiverTime(i) = toc;
-    fprintf('Packet %d received.\n', i);
-    tic;
-end
+tic;
+receivedWaveform = plutoRx();
+pause(.5);
+toc;
+
+receiverTime = toc;
+
+
 le=length(receivedWaveform);
 % Display the transmission time
 fprintf('Packet received time: %f seconds.\n', receiverTime);

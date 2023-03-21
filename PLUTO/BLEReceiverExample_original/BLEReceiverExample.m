@@ -96,6 +96,7 @@
 % the set: {'LE1M','LE2M','LE500K','LE125K'}.
 
 clear;
+close all; 
 clc;
 phyMode = 'LE1M';
 bleParam = helperBLEReceiverConfig(phyMode);
