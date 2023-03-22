@@ -18,7 +18,7 @@ plutoRx = sdrrx( 'Pluto',...
     'RadioID','usb:0', ...
     'CenterFrequency',2.45e9, ...
     'GainSource','AGC Fast Attack', ...
-    'SamplesPerFrame', 1536000, ...
+    'SamplesPerFrame', 20000, ...   % min to 
     'OutputDataType', 'double', ...
     'BasebandSampleRate', Fs);
 
@@ -31,11 +31,10 @@ disp('Starting Bluetooth Low Energy Receiver');
 
 tic;
 receivedWaveform = plutoRx();
-pause(.5);
+%pause(5);
 toc;
 
 receiverTime = toc;
-
 
 le=length(receivedWaveform);
 % Display the transmission time

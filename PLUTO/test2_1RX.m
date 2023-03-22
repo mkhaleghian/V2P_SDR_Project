@@ -7,6 +7,7 @@ sps = 8;
 symbolRate = 1000000;
 Fs = sps * symbolRate;
 numPackets = 10;
+SamplesPerFrame= 2000; % min 1536 sapmples is needed for Spectrum Analyser to update the display
 
 % Create a Pluto SDR receiver object
 %Gain source, specified as one of the following: 
@@ -18,7 +19,7 @@ plutoRx = sdrrx( 'Pluto',...
     'RadioID','usb:0', ...
     'CenterFrequency',2.45e9, ...
     'GainSource','AGC Fast Attack', ...
-    'SamplesPerFrame', 1000000, ...
+    'SamplesPerFrame', SamplesPerFrame, ...
     'OutputDataType', 'double', ...
     'BasebandSampleRate', Fs);
 
@@ -28,7 +29,8 @@ plutoRx = sdrrx( 'Pluto',...
 
 release(plutoRx);
 disp('Starting Bluetooth Low Energy Receiver');
-
+receivedWaveform = plutoRx();
+packet= receivedWaveform/numPackets;
 
 for i=1:numPackets
     tic;

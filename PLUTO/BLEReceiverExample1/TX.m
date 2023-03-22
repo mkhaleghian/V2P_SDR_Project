@@ -5,7 +5,7 @@ clc;
 % Bluetooth Low Energy configuration
 sps = 8;
 symbolRate = 1000000;
-numPackets= 10;
+numPackets= 1;
 % input bit source:
 in = randi([0, 1], 1000, 1);
 
@@ -50,6 +50,8 @@ transmissionTimes = zeros(numPackets, 1);
 
 
 % Transmit waveform (for 10 sec):
+format shortg;
+timesending1= clock; 
 for i = 1:numPackets
     tic;
     transmitRepeat(plutoTx, waveform);
@@ -72,6 +74,7 @@ for i = 1:numPackets
     % Start the timer again for the next packet
     tic;
 end
+timesending2= clock; 
 
 % Display the transmission time
 fprintf('Packet Transmission time: %f seconds.\n', transmissionTime);
