@@ -79,7 +79,8 @@ timesending2= clock;
 % Display the transmission time
 fprintf('Packet Transmission time: %f seconds.\n', transmissionTime);
 fprintf('Transmitting completed Time : %f \n',timesending2);
-writematrix(timesending2);
+
+writematrix(timesending2,'tx_table.txt',"Delimiter",'tab');
 type 'tx_table.txt'
 
 

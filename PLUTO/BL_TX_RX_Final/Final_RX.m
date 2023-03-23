@@ -52,7 +52,7 @@ le=length(receivedWaveform);
 %fprintf('Packet received time: %f seconds.\n', receiverTime);
 fprintf('received Waveform length : %f \n',le);
 fprintf('receive Time completed : %f \n',rxTime2);
-writematrix(rxTime2);
+writematrix(rxTime2,'rx_table.txt',"Delimiter",'tab');
 type 'rx_table.txt'
 %% Visualize
 
