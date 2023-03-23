@@ -79,7 +79,10 @@ timesending2= clock;
 % Display the transmission time
 fprintf('Packet Transmission time: %f seconds.\n', transmissionTime);
 fprintf('Transmitting completed Time : %f \n',timesending2);
-writematrix()
+writematrix(timesending2);
+type 'tx_table.txt'
+
+
 %% Stop transmission:
 pause(10);
 release(plutoTx);
