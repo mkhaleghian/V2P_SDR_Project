@@ -103,9 +103,10 @@ elseif strcmp(signalSink,'ADALM-PLUTO')
                       'adalm-pluto-radio.html">ADALM-PLUTO Radio Support From Communications Toolbox</a>']));
     end
     connectedRadios = findPlutoRadio; % Discover ADALM-PLUTO radio(s) connected to your computer
-%set clock 
+
+ %set clock 
 format shortg;
-rxTime1= clock;
+txTime1= clock;
 
     radioID = connectedRadios(1).RadioID;
     sigSink = sdrtx( 'Pluto',...
@@ -140,3 +141,4 @@ diff= txTime2-txTime1;
 
 % Release the signal sink
 release(sigSink)
+
