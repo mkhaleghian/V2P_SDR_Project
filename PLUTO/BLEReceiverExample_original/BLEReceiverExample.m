@@ -148,11 +148,13 @@ elseif strcmp(signalSource,'ADALM-PLUTO')
     end
     
     bbSampleRate = bleParam.SymbolRate * bleParam.SamplesPerSymbol;
+    
     sigSrc = sdrrx( 'Pluto',...
     'RadioID','usb:0', ...
     'CenterFrequency',2.45e9, ...
-    'GainSource','AGC Slow Attack', ...
-    'SamplesPerFrame', 1000000, ...
+    'GainSource',['AGC Fast' ...
+    ' Attack'], ...
+    'SamplesPerFrame', 1e6, ...
     'OutputDataType', 'double', ...
     'BasebandSampleRate', bbSampleRate);
 else
@@ -198,7 +200,7 @@ spectrumScope(dataCaptures);
 % # Compute packet error rate (PER)
 
 % Initialize System objects for receiver processing
-agc = comm.AGC('MaxPowerGain',20,'DesiredOutputPower',2);
+agc = comm.AGC('MaxPowerGain',30,'DesiredOutputPower',2);
 
 freqCompensator = comm.CoarseFrequencyCompensator('Modulation','OQPSK', ...
     'SampleRate',bbSampleRate,...
@@ -245,12 +247,12 @@ while length(dataCaptures) > bleParam.MinimumPacketLen
     end
     
     % Release System objects
-    release(freqCompensator)
-    release(prbDet)
+     release(freqCompensator)
+     release(prbDet)
 end
 
 % Release the signal source
- release(sigSrc)
+ %release(sigSrc)
 
 % Determine the PER
 if pktCnt

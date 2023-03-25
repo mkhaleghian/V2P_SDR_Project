@@ -1,13 +1,13 @@
-clear;
+clear all;
 clc;
 
 %% Bluetooth receiver configuration
 % *Initialize the Receiver Parameters*
-sps = 8;
+sps = 8;   %Samples Per Symbol
 symbolRate = 1000000;
 Fs = sps * symbolRate;
 numPackets = 20;
-SamplesPerFrame= 2000; % min 1536 sapmples is needed for Spectrum Analyser to update the display
+SamplesPerFrame= 1000000; % min 1536 sapmples is needed for Spectrum Analyser to update the display
 
 % Create a Pluto SDR receiver object
 %Gain source, specified as one of the following: 
@@ -18,7 +18,8 @@ SamplesPerFrame= 2000; % min 1536 sapmples is needed for Spectrum Analyser to up
 plutoRx = sdrrx( 'Pluto',...
     'RadioID','usb:0', ...
     'CenterFrequency',2.45e9, ...
-    'GainSource','AGC Fast Attack', ...
+    'GainSource','Manual', ...
+    'Gain',      0,...
     'SamplesPerFrame', SamplesPerFrame, ...
     'OutputDataType', 'double', ...
     'BasebandSampleRate', Fs);
@@ -52,6 +53,7 @@ le=length(receivedWaveform);
 %fprintf('Packet received time: %f seconds.\n', receiverTime);
 fprintf('received Waveform length : %f \n',le);
 fprintf('receive Time completed : %f \n',rxTime2);
+%save to text file
 writematrix(rxTime2,'rx_table.txt',"Delimiter",'tab');
 type 'rx_table.txt'
 %% Visualize
