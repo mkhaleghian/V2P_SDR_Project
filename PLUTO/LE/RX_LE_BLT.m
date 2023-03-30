@@ -159,5 +159,5 @@ end
 
 fprintf('The total number of detected Bluetooth LE packets: %f\n',pktCnt)
 fprintf('The total number of Bluetooth LE packets for which CRC passes: %f\n',crcCnt)
-fprintf('Receive Time completed : %f\n',rxTime2);
+fprintf('Receive Time completed at : %f\n',rxTime2);
 fprintf('Receive Time length : %f\n',diff);
