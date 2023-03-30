@@ -142,3 +142,5 @@ diff= txTime2-txTime1;
 % Release the signal sink
 release(sigSink)
 
+fprintf('Transmit Time started at : %f\n',txTime1);
+fprintf('Transmission Time length : %f\n',diff);
