@@ -83,6 +83,11 @@ else % For 'ADALM-PLUTO'
             'adalm-pluto-radio.html">ADALM-PLUTO Radio Support From Communications Toolbox</a>']));
     end
     connectedRadios = findPlutoRadio; % Discover ADALM-PLUTO radio(s) connected to your computer
+    
+%set clock 
+format shortg;
+txTime1= clock;    
+    
     radioID = connectedRadios(1).RadioID;
     sigSink = sdrtx('Pluto',...
         'RadioID',           radioID,...
@@ -108,8 +113,14 @@ else % For 'ADALM-PLUTO'
     end
 end
 
+%End transmit package Time: 
+txTime2= clock;
+diff= txTime2-txTime1;
+
+
 % Release the signal sink
 release(sigSink);
 
-
+fprintf('Transmit Time started at : %f\n',txTime1);
+fprintf('Transmission Time length : %f\n',diff);
 
