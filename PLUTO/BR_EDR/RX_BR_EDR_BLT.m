@@ -69,8 +69,10 @@ disp(['Number of Bluetooth packets detected: ' num2str(pktCount)])
 
 % get the receive time 
 rxTime2= clock;
-fprintf('receive Time completed : %f \n',rxTime2);
 diff= rxTime2-rxTime1;
+
+fprintf('Receive Time completed at : %f\n',rxTime2);
+fprintf('Receive Time length : %f\n',diff);
 %------------------------
 
 % Get the decoded packet statistics
