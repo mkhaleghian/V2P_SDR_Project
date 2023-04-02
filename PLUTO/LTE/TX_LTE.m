@@ -113,13 +113,12 @@ if txsim.TransmitOnSDR
 end
 
 %%%%%%%%%%%%%Transmission Using SDR Hardware
-
-%set clock 
-format shortg;
-txTime1= clock;
-
 if txsim.TransmitOnSDR
-    fprintf("Starting transmission at Fs = %g MHz\n",txsim.SamplingRate/1e6)
+    fprintf("Starting transmission at Fs = %g MHz\n",txsim.SamplingRate/1e6)    
+    %set clock 
+    format shortg;
+    txTime1= clock;
+    
     currentTime = 0;
     try
         while currentTime<txsim.RunTime
