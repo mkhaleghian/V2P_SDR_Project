@@ -9,7 +9,7 @@ if txsim.TransmitOnSDR
     txsim.SDRDeviceName = "Pluto";        % SDR that is used for waveform transmission
     txsim.RunTime = 30;              % Time period to loop waveform in seconds
     txsim.RadioCenterFrequency = 2450000000; % Center frequency in Hz
-    txsim.RadioIdentifier = 'sn:1044739a470b00082500180016e87f71cf';   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%   % Value used to identify radio, for example, IP Address, USB Port, or Serial Number 
+    txsim.RadioIdentifier = 'sn:1044739a470b00082500180016e87f71cf';  % Value used to identify radio, for example, IP Address, USB Port, or Serial Number 
 end
 
 %Configure the other fields in the txsim structure for LTE downlink waveform generation.
