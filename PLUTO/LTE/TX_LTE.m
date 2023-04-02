@@ -47,13 +47,6 @@ trData = [1;0;0;1]; % Transport data
 txsim.SamplingRate = rmc.SamplingRate;
 
 
-%Display the resource grid populated with the highlighted channels and the power spectral density of the LTE baseband signal. You can see a 1.4 MHz signal bandwidth at baseband in the spectrum plot.
-%If using multiple transmit antennas, set displayAntennaForGrid to the antenna port you would like to display.
-% displayAntennaForGrid = 1;
-% ax = axes;
-% %hPlotDLResourceGrid(rmc,txGrid(:,:,displayAntennaForGrid),ax,displayAntennaForGrid);
-% %%title("Transmitted Resource Grid");
-
 %Display the power spectral density.
 spectrumScope = spectrumAnalyzer( ...
     SampleRate=txsim.SamplingRate, ...
