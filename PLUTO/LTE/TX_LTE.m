@@ -59,7 +59,7 @@ release(spectrumScope);
 
 %%%%%%%Prepare for Transmission
 %The transmitter plays the LTE signal in a loop. The example splits the baseband signal into LTE frames of data, and the SDR Transmitter object (sdrTransmitter) transmits a full LTE frame. 
-%The example reshapes the baseband LTE signal into an - by - array, where  is the number of samples per LTE frame and  is the number of frames generated.
+%The example reshapes the baseband LTE signal into an M- by N- array, where M is the number of samples per LTE frame and N is the number of frames generated.
 if txsim.TransmitOnSDR
     % Scale the signal for better power output and convert to int16, which
     % is the native format for the SDR hardware.
@@ -114,6 +114,10 @@ end
 
 %%%%%%%%%%%%%Transmission Using SDR Hardware
 
+%set clock 
+format shortg;
+txTime1= clock;
+
 if txsim.TransmitOnSDR
     fprintf("Starting transmission at Fs = %g MHz\n",txsim.SamplingRate/1e6)
     currentTime = 0;
@@ -131,11 +135,16 @@ if txsim.TransmitOnSDR
         release(sdrTransmitter);
         rethrow(ME)
     end
+    
+    txTime2= clock;
+    diff= txTime2-txTime1;
+    
     fprintf("Transmission finished\n")
     release(sdrTransmitter);
 end
 
-
+fprintf('Transmit Time started at : %f\n',txTime1);
+fprintf('Transmission Time length : %f\n',diff);
 
 
 
