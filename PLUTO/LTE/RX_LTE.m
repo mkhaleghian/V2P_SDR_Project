@@ -7,7 +7,7 @@ rxsim.ReceiveOnSDR = true;
 
 if rxsim.ReceiveOnSDR
     rxsim.SDRDeviceName = "Pluto";        % SDR that is used for waveform reception
-    rxsim.RadioIdentifier = 'sn:1044739a470b00082500180016e87f71cf';     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% % Value used to identify radio, for example, IP address, USB port, or serial number
+    rxsim.RadioIdentifier = 'sn:1044739a470b00082500180016e87f71cf';     % Value used to identify radio, for example, IP address, USB port, or serial number
     rxsim.RadioSampleRate = 1.92e6;      % Configured for 1.92e6 Hz capture bandwidth
     rxsim.RadioCenterFrequency = 2450000000; % Center frequency in Hz
     rxsim.FramesPerCapture = 8;     % Number of contiguous LTE frames to capture
@@ -98,6 +98,10 @@ samplesPerFrame = 10e-3*rxsim.RadioSampleRate; % LTE frame period is 10 ms
 
 
 %Perform LTE receiver processing.
+%set clock 
+format shortg;
+rxTime1= clock;
+
 for i = 1:rxsim.NumCaptures
     % Set default LTE parameters
     enb = enbDefault;
@@ -232,6 +236,8 @@ for i = 1:rxsim.NumCaptures
     end
 end
 
+rxTime2= clock;
+diff= rxTime2-rxTime1;
 
 if rxsim.ReceiveOnSDR
     release(sdrReceiver);
@@ -239,7 +245,8 @@ end
 release(constellation);  % Release constellation diagram object
 
 
-
+fprintf('Receive Time completed at : %f\n',rxTime2);
+fprintf('Receive Time length : %f\n',diff);
 
 
 
