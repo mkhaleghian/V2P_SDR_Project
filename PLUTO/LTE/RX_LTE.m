@@ -102,7 +102,11 @@ samplesPerFrame = 10e-3*rxsim.RadioSampleRate; % LTE frame period is 10 ms
 format shortg;
 rxTime1= clock;
 
-for i = 1:rxsim.NumCaptures
+% Initialize counter variables
+TotalCnt = 0;
+CorrectCnt = 0;
+
+for i = 1:rxsim.NumCaptures 
     % Set default LTE parameters
     enb = enbDefault;
 
@@ -151,6 +155,8 @@ for i = 1:rxsim.NumCaptures
     Lsf = sfDims(2); % OFDM symbols per subframe
     LFrame = 10*Lsf; % OFDM symbols per frame
     numFullFrames = length(rxWaveform)/samplesPerFrame;
+    
+    TotalCnt=TotalCnt+ numFullFrames;
 
     % For each frame, decode the MIB and CFI
     for frame = 0:(numFullFrames-1)
@@ -175,7 +181,7 @@ for i = 1:rxsim.NumCaptures
         % If PBCH decoding is not successful, go to next iteration of for-
         % loop
         if ~CellRefP
-            fprintf("  No PBCH detected for frame = %d.\n",frame);
+            fprintf("  No PBCH detected for frame = %d.\n",frame);            
             continue;
         end
 
@@ -188,8 +194,10 @@ for i = 1:rxsim.NumCaptures
         % the system frame number modulo 4.
         enb.NFrame = enb.NFrame+nfmod4;
         fprintf("  Successful MIB Decode.\n")
-        fprintf("  Frame number: %d.\n",enb.NFrame);
-
+        CorrectCnt=CorrectCnt+1;
+        
+        fprintf("  Frame number: %d.\n",enb.NFrame);        
+                       
         % The eNodeB transmission bandwidth can be greater than the
         % captured bandwidth, so limit the bandwidth for processing
         enb.NDLRB = min(enbDefault.NDLRB,enb.NDLRB);
@@ -224,6 +232,8 @@ for i = 1:rxsim.NumCaptures
             release(constellation);
             constellation(pdcchEq);
         end
+        
+        
 
         % Plot channel estimate between CellRefP 0 and the receive antenna
         focalFrameIdx = frame*LFrame+(1:LFrame);
@@ -244,7 +254,17 @@ if rxsim.ReceiveOnSDR
 end
 release(constellation);  % Release constellation diagram object
 
+% Determine the PER
+if TotalCnt
+    per=1-(CorrectCnt/TotalCnt);
+    fprintf('Frame error rate is %f.\n',per);
+else
+    fprintf('\n No LTE frames were detected.\n')
+end
 
+
+fprintf('The total number of LTE frames: %f\n',TotalCnt)
+fprintf('The total number of successful decoded LTE frames: %f\n',CorrectCnt)
 fprintf('Receive Time completed at : %f\n',rxTime2);
 fprintf('Receive Time length : %f\n',diff);
 
