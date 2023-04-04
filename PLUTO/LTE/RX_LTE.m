@@ -100,8 +100,8 @@ samplesPerFrame = 10e-3*rxsim.RadioSampleRate; % LTE frame period is 10 ms
 %Perform LTE receiver processing.
 %set clock 
 format shortg;
-rxTime1= clock;
-
+%rxTime1= clock;
+t1 = datetime('now');
 % Initialize counter variables
 TotalCnt = 0;
 CorrectCnt = 0;
@@ -246,11 +246,14 @@ for i = 1:rxsim.NumCaptures
     end
 end
 
-rxTime2= clock;
-diff= rxTime2-rxTime1;
+%rxTime2= clock;
+t2 = datetime('now');
+%diff= rxTime2-rxTime1;
+dt = between(t1,t2,'time');
+
 
 if rxsim.ReceiveOnSDR
-    release(sdrReceiver);
+   release(sdrReceiver);
 end
 release(constellation);  % Release constellation diagram object
 
@@ -265,8 +268,9 @@ end
 
 fprintf('The total number of LTE frames: %f\n',TotalCnt)
 fprintf('The total number of successful decoded LTE frames: %f\n',CorrectCnt)
-fprintf('Receive Time completed at : %f\n',rxTime2);
-fprintf('Receive Time length : %f\n',diff);
+fprintf('receiving Time started at : %s\n',t1);
+fprintf('receiving Time completed at : %s\n',t2);
+fprintf('receiving Time length : %s\n',dt);
 
 
 

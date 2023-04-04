@@ -17,7 +17,7 @@ end
 txsim.RC = "R.4";          % Base RMC configuration, 1.4 MHz bandwidth
 txsim.NCellID = 17;     % Physical layer cell identity
 txsim.NFrame = 700;      % Initial frame number
-txsim.TotFrames = 20;   % Number of frames to generate
+txsim.TotFrames = 50;   % Number of frames to generate
 txsim.NumAntennas = 1; % Number of transmit antennas
 
 
@@ -118,7 +118,9 @@ if txsim.TransmitOnSDR
     fprintf("Starting transmission at Fs = %g MHz\n",txsim.SamplingRate/1e6)    
     %set clock 
     format shortg;
-    txTime1= clock;
+    %txTime1= clock;
+    %pause(20)
+    t1 = datetime('now');
     
     currentTime = 0;
     try
@@ -136,15 +138,18 @@ if txsim.TransmitOnSDR
         rethrow(ME)
     end
     
-    txTime2= clock;
-    diff= txTime2-txTime1;
-    
+    %txTime2= clock;
+    %diff= abs(txTime2-txTime1);
+    t2 = datetime('now');
+    dt = between(t1,t2,'time');
+
     fprintf("Transmission finished\n")
     release(sdrTransmitter);
 end
 
-fprintf('Transmit Time started at : %f\n',txTime1);
-fprintf('Transmission Time length : %f\n',diff);
+fprintf('Transmit Time started at : %s\n',t1);
+fprintf('Transmit Time completed at : %s\n',t2);
+fprintf('Transmission Time length : %s\n',dt);
 
 
 
