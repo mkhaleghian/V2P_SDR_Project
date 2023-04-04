@@ -10,7 +10,7 @@ if txsim.TransmitOnSDR
     txsim.SDRDeviceName = "Pluto";        % SDR that is used for waveform transmission
     txsim.RunTime = 30;              % Time period to loop waveform in seconds
     txsim.RadioCenterFrequency = 2450000000; % Center frequency in Hz
-    txsim.RadioIdentifier = 'sn:1044739a470b00082500180016e87f71cf';   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%   % Value used to identify radio, for example, IP Address, USB Port, or Serial Number 
+    txsim.RadioIdentifier = 'sn:1044739a470b00082500180016e87f71cf';  % Value used to identify radio, for example, IP Address, USB Port, or Serial Number 
 end
 
 %Configure the other fields in the txsim structure for LTE downlink waveform generation.
@@ -48,13 +48,6 @@ trData = [1;0;0;1]; % Transport data
 txsim.SamplingRate = rmc.SamplingRate;
 
 
-%Display the resource grid populated with the highlighted channels and the power spectral density of the LTE baseband signal. You can see a 1.4 MHz signal bandwidth at baseband in the spectrum plot.
-%If using multiple transmit antennas, set displayAntennaForGrid to the antenna port you would like to display.
-% displayAntennaForGrid = 1;
-% ax = axes;
-% %hPlotDLResourceGrid(rmc,txGrid(:,:,displayAntennaForGrid),ax,displayAntennaForGrid);
-% %%title("Transmitted Resource Grid");
-
 %Display the power spectral density.
 spectrumScope = spectrumAnalyzer( ...
     SampleRate=txsim.SamplingRate, ...
@@ -67,7 +60,7 @@ release(spectrumScope);
 
 %%%%%%%Prepare for Transmission
 %The transmitter plays the LTE signal in a loop. The example splits the baseband signal into LTE frames of data, and the SDR Transmitter object (sdrTransmitter) transmits a full LTE frame. 
-%The example reshapes the baseband LTE signal into an - by - array, where  is the number of samples per LTE frame and  is the number of frames generated.
+%The example reshapes the baseband LTE signal into an M- by N- array, where M is the number of samples per LTE frame and N is the number of frames generated.
 if txsim.TransmitOnSDR
     % Scale the signal for better power output and convert to int16, which
     % is the native format for the SDR hardware.
@@ -121,9 +114,12 @@ if txsim.TransmitOnSDR
 end
 
 %%%%%%%%%%%%%Transmission Using SDR Hardware
-
 if txsim.TransmitOnSDR
-    fprintf("Starting transmission at Fs = %g MHz\n",txsim.SamplingRate/1e6)
+    fprintf("Starting transmission at Fs = %g MHz\n",txsim.SamplingRate/1e6)    
+    %set clock 
+    format shortg;
+    txTime1= clock;
+    
     currentTime = 0;
     try
         while currentTime<txsim.RunTime
@@ -139,11 +135,16 @@ if txsim.TransmitOnSDR
         release(sdrTransmitter);
         rethrow(ME)
     end
+    
+    txTime2= clock;
+    diff= txTime2-txTime1;
+    
     fprintf("Transmission finished\n")
     release(sdrTransmitter);
 end
 
-
+fprintf('Transmit Time started at : %f\n',txTime1);
+fprintf('Transmission Time length : %f\n',diff);
 
 
 
