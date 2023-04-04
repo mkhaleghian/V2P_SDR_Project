@@ -1,7 +1,8 @@
 close all
 clear all
 clc
-
+%The SDR transmits the waveform by looping transmission of the 
+% N frames for a specified time period.
 %%%%%% Setup
 txsim.TransmitOnSDR = true;
 
