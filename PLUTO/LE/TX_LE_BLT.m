@@ -105,8 +105,7 @@ elseif strcmp(signalSink,'ADALM-PLUTO')
     connectedRadios = findPlutoRadio; % Discover ADALM-PLUTO radio(s) connected to your computer
 
  %set clock 
-format shortg;
-txTime1= clock;
+t1 = datetime('now');
 
     radioID = connectedRadios(1).RadioID;
     sigSink = sdrtx( 'Pluto',...
@@ -136,11 +135,21 @@ else
 end
 
 %End transmit package Time: 
-txTime2= clock;
-diff= txTime2-txTime1;
+t2 = datetime('now');
+dt = between(t1,t2,'time');
 
 % Release the signal sink
 release(sigSink)
 
-fprintf('Transmit Time started at : %f\n',txTime1);
-fprintf('Transmission Time length : %f\n',diff);
+fprintf('Transmit Time started at : %s\n',t1);
+fprintf('Transmit Time completed at : %s\n',t2);
+fprintf('Transmission Time length : %s\n',dt);
+
+
+% Save results to txt file
+filename = strcat('LE_TX_', datestr(t1,'yyyymmdd_HHMMSS'), '.txt'); % Create filename with start time t1
+fileID = fopen(filename, 'w'); % Open file in write mode
+fprintf(fileID, 'Transmit Time started at: %s\n', datestr(t1)); 
+fprintf(fileID, 'Transmit Time completed at: %s\n', datestr(t2)); 
+fprintf(fileID,'Transmission Time length: %s\n', char(dt));
+fclose(fileID);

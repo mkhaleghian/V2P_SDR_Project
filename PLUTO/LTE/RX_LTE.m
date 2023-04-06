@@ -98,10 +98,8 @@ samplesPerFrame = 10e-3*rxsim.RadioSampleRate; % LTE frame period is 10 ms
 
 
 %Perform LTE receiver processing.
-%set clock 
-format shortg;
-%rxTime1= clock;
 t3 = datetime('now');
+
 % Initialize counter variables
 TotalCnt = 0;
 CorrectCnt = 0;
@@ -246,9 +244,8 @@ for i = 1:rxsim.NumCaptures
     end
 end
 
-%rxTime2= clock;
+
 t4 = datetime('now');
-%diff= rxTime2-rxTime1;
 dt = between(t3,t4,'time');
 
 
@@ -263,6 +260,7 @@ if TotalCnt
     fprintf('Frame error rate is %f.\n',per);
 else
     fprintf('\n No LTE frames were detected.\n')
+    per=1;
 end
 
 
@@ -272,7 +270,18 @@ fprintf('receiving Time started at : %s\n',t3);
 fprintf('receiving Time completed at : %s\n',t4);
 fprintf('receiving Time length : %s\n',dt);
 
+% save results to txt file
+filename = strcat('LTE_RX_', datestr(t3,'yyyymmdd_HHMMSS'), '.txt'); % Create filename with start time t3
+fileID = fopen(filename, 'w'); % Open file in write mode
+fprintf(fileID, 'receiving Time started at: %s\n', datestr(t3)); 
+fprintf(fileID, 'receiving Time completed at: %s\n', datestr(t4)); 
+fprintf(fileID, 'receiving Time length: %s\n', char(dt));
 
+fprintf(fileID,'The total number of LTE frames: %f\n',TotalCnt)
+fprintf(fileID,'The total number of successful decoded LTE frames: %f\n',CorrectCnt)
+fprintf(fileID, 'Frame error rate is %f.\n',per);
+
+fclose(fileID);
 
 
 

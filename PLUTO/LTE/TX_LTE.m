@@ -116,10 +116,7 @@ end
 %%%%%%%%%%%%%Transmission Using SDR Hardware
 if txsim.TransmitOnSDR
     fprintf("Starting transmission at Fs = %g MHz\n",txsim.SamplingRate/1e6)    
-    %set clock 
-    format shortg;
-    %txTime1= clock;
-    %pause(20)
+   
     t1 = datetime('now');
     
     currentTime = 0;
@@ -138,8 +135,6 @@ if txsim.TransmitOnSDR
         rethrow(ME)
     end
     
-    %txTime2= clock;
-    %diff= abs(txTime2-txTime1);
     t2 = datetime('now');
     dt = between(t1,t2,'time');
 
@@ -151,6 +146,10 @@ fprintf('Transmit Time started at : %s\n',t1);
 fprintf('Transmit Time completed at : %s\n',t2);
 fprintf('Transmission Time length : %s\n',dt);
 
-
-
-
+% save results to txt file
+filename = strcat('LTE_TX_', datestr(t1,'yyyymmdd_HHMMSS'), '.txt'); % Create filename with start time t1
+fileID = fopen(filename, 'w'); % Open file in write mode
+fprintf(fileID, 'Transmit Time started at: %s\n', datestr(t1)); 
+fprintf(fileID, 'Transmit Time completed at: %s\n', datestr(t2)); 
+fprintf(fileID,'Transmission Time length: %s\n', char(dt));
+fclose(fileID);

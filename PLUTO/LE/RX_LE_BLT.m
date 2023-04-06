@@ -81,8 +81,7 @@ spectrumScope = spectrumAnalyzer( ...
 %% Capture the Bluetooth LE Packets
 
 %set clock 
-format shortg;
-rxTime1= clock;
+t3 = datetime('now');
 
 % The transmitted waveform is captured as a burst
 dataCaptures = sigSrc();
@@ -143,8 +142,8 @@ while length(dataCaptures) > bleParam.MinimumPacketLen
     release(prbDet)
 end
 %End received package Time: 
-rxTime2= clock;
-diff= rxTime2-rxTime1;
+t4 = datetime('now');
+dt = between(t3,t4,'time');
 
 % Release the signal source
 release(sigSrc)
@@ -155,9 +154,36 @@ if pktCnt
     fprintf('Packet error rate for %s mode is %f.\n',bleParam.Mode,per);
 else
     fprintf('\n No Bluetooth LE packets were detected.\n')
+    per=1;
 end
 
 fprintf('The total number of detected Bluetooth LE packets: %f\n',pktCnt)
 fprintf('The total number of Bluetooth LE packets for which CRC passes: %f\n',crcCnt)
-fprintf('Receive Time completed at : %f\n',rxTime2);
-fprintf('Receive Time length : %f\n',diff);
+
+fprintf('receiving Time started at : %s\n',t3);
+fprintf('receiving Time completed at : %s\n',t4);
+fprintf('receiving Time length : %s\n',dt);
+
+% save results to txt file
+filename = strcat('LE_RX_', datestr(t3,'yyyymmdd_HHMMSS'), '.txt'); % Create filename with start time t3
+fileID = fopen(filename, 'w'); % Open file in write mode
+fprintf(fileID, 'receiving Time started at: %s\n', datestr(t3)); 
+fprintf(fileID, 'receiving Time completed at: %s\n', datestr(t4)); 
+fprintf(fileID, 'receiving Time length: %s\n', char(dt));
+
+fprintf(fileID, 'The total number of detected Bluetooth LE packets: %f\n',pktCnt)
+fprintf(fileID, 'The total number of Bluetooth LE packets for which CRC passes: %f\n',crcCnt)
+fprintf(fileID, 'Packet error rate is %f.\n',per);
+
+
+fclose(fileID);
+
+
+
+
+
+
+
+
+
+
