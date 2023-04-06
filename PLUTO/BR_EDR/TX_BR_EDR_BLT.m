@@ -124,3 +124,10 @@ fprintf('Transmit Time started at : %s\n',t1);
 fprintf('Transmit Time completed at : %s\n',t2);
 fprintf('Transmission Time length : %s\n',dt);
 
+% save results to txt file
+filename = strcat('BR_EDR_BLT_TX_', datestr(t1,'yyyymmdd_HHMMSS'), '.txt'); % Create filename with start time t1
+fileID = fopen(filename, 'w'); % Open file in write mode
+fprintf(fileID, 'Transmit Time started at: %s\n', datestr(t1)); 
+fprintf(fileID, 'Transmit Time completed at: %s\n', datestr(t2)); 
+fprintf(fileID,'Transmission Time length: %s\n', char(dt));
+fclose(fileID);
