@@ -277,8 +277,8 @@ fprintf(fileID, 'receiving Time started at: %s\n', datestr(t3));
 fprintf(fileID, 'receiving Time completed at: %s\n', datestr(t4)); 
 fprintf(fileID, 'receiving Time length: %s\n', char(dt));
 
-fprintf(fileID,'The total number of LTE frames: %f\n',TotalCnt)
-fprintf(fileID,'The total number of successful decoded LTE frames: %f\n',CorrectCnt)
+fprintf(fileID,'The total number of LTE frames: %f\n',TotalCnt);
+fprintf(fileID,'The total number of successful decoded LTE frames: %f\n',CorrectCnt);
 fprintf(fileID, 'Frame error rate is %f.\n',per);
 
 fclose(fileID);
