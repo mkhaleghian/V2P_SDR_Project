@@ -81,8 +81,7 @@ spectrumScope = spectrumAnalyzer( ...
 %% Capture the Bluetooth LE Packets
 
 %set clock 
-format shortg;
-rxTime1= clock;
+t3 = datetime('now');
 
 % The transmitted waveform is captured as a burst
 dataCaptures = sigSrc();
@@ -143,8 +142,8 @@ while length(dataCaptures) > bleParam.MinimumPacketLen
     release(prbDet)
 end
 %End received package Time: 
-rxTime2= clock;
-diff= rxTime2-rxTime1;
+t4 = datetime('now');
+dt = between(t3,t4,'time');
 
 % Release the signal source
 release(sigSrc)
@@ -159,5 +158,7 @@ end
 
 fprintf('The total number of detected Bluetooth LE packets: %f\n',pktCnt)
 fprintf('The total number of Bluetooth LE packets for which CRC passes: %f\n',crcCnt)
-fprintf('Receive Time completed at : %f\n',rxTime2);
-fprintf('Receive Time length : %f\n',diff);
+
+fprintf('receiving Time started at : %s\n',t3);
+fprintf('receiving Time completed at : %s\n',t4);
+fprintf('receiving Time length : %s\n',dt);
