@@ -116,10 +116,7 @@ end
 %%%%%%%%%%%%%Transmission Using SDR Hardware
 if txsim.TransmitOnSDR
     fprintf("Starting transmission at Fs = %g MHz\n",txsim.SamplingRate/1e6)    
-    %set clock 
-    format shortg;
-    %txTime1= clock;
-    %pause(20)
+   
     t1 = datetime('now');
     
     currentTime = 0;
@@ -138,8 +135,6 @@ if txsim.TransmitOnSDR
         rethrow(ME)
     end
     
-    %txTime2= clock;
-    %diff= abs(txTime2-txTime1);
     t2 = datetime('now');
     dt = between(t1,t2,'time');
 
