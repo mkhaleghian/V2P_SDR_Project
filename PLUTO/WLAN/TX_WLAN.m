@@ -34,10 +34,7 @@ spectrumScope = spectrumAnalyzer( SpectrumType='power-density', Title='Received 
 
 % Setup the constellation diagram viewer for equalized WLAN symbols
 refQAM = wlanReferenceSymbols('64QAM');
-constellation = comm.ConstellationDiagram(Title='Equalized WLAN Symbols',...
-    ShowReferenceConstellation=true,...
-    ReferenceConstellation=refQAM,...
-    Position=[878 376 460 460]);
+constellation = comm.ConstellationDiagram(Title='Equalized WLAN Symbols', ShowReferenceConstellation=true, ReferenceConstellation=refQAM, Position=[878 376 460 460]);
 
 
 %%%%%%%%%%Transmitter Design%%%%%%%%%%%%%%%%%%%
