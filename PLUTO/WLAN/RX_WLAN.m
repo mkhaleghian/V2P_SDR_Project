@@ -150,8 +150,7 @@ while (searchOffset+minPktLen)<=rxWaveformLen
 
     % Packet format detection using the 3 OFDM symbols immediately
     % following the L-LTF
-    format = wlanFormatDetect(nonHT(ind.LLTF(2)+(1:3*Ns),:), ...
-        chanEstLLTF,noiseVarNonHT,chanBW);
+    format = wlanFormatDetect(nonHT(ind.LLTF(2)+(1:3*Ns),:), chanEstLLTF,noiseVarNonHT,chanBW);
     disp(['  ' format ' format detected']);
     if ~strcmp(format,'Non-HT')
         fprintf('  A format other than Non-HT has been detected\n');
