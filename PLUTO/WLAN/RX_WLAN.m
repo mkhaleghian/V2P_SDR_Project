@@ -375,4 +375,15 @@ fprintf('receiving Time started at : %s\n',t3);
 fprintf('receiving Time completed at : %s\n',t4);
 fprintf('receiving Time length : %s\n',dt);
 
+% save results to txt file
+filename = strcat('WLAN_RX_', datestr(t3,'yyyymmdd_HHMMSS'), '.txt'); % Create filename with start time t3
+fileID = fopen(filename, 'w'); % Open file in write mode
+fprintf(fileID, 'receiving Time started at: %s\n', datestr(t3)); 
+fprintf(fileID, 'receiving Time completed at: %s\n', datestr(t4)); 
+fprintf(fileID,'receiving Time length: %s\n', char(dt));
 
+fprintf(fileID, 'Bit Error Rate (BER) = %0.5f\n',err(1));
+fprintf('Number of bit errors = %d\n',err(2));
+fprintf('Number of transmitted bits = %d\n',length(txDataBits));
+
+fclose(fileID);
