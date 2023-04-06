@@ -127,7 +127,7 @@ for i = 1:rxsim.NumCaptures
     % Perform frequency offset correction
     frequencyOffset = lteFrequencyOffset(enb,rxWaveform);
     rxWaveform = lteFrequencyCorrect(enb,rxWaveform,frequencyOffset);
-    fprintf("Corrected a frequency offset of %g Hz.\n",frequencyOffset)
+    fprintf("Corrected a frequency offset of %g Hz.\n",frequencyOffset)aa
 
     % Perform the blind cell search to obtain cell identity and timing
     % offset Use "PostFFT" secondary synchronization signal (SSS) detection
