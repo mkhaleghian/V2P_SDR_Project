@@ -30,10 +30,7 @@ else
 end
 
 % Setup Spectrum viewer
-spectrumScope = spectrumAnalyzer( SpectrumType='power-density', ...
-    Title='Received Baseband WLAN Signal Spectrum', ...
-    YLabel='Power spectral density', ...
-    Position=[69 376 800 450]);
+spectrumScope = spectrumAnalyzer( SpectrumType='power-density', Title='Received Baseband WLAN Signal Spectrum', YLabel='Power spectral density', Position=[69 376 800 450]);
 
 % Setup the constellation diagram viewer for equalized WLAN symbols
 refQAM = wlanReferenceSymbols('64QAM');
@@ -122,9 +119,7 @@ osf = 1.5;
 sampleRate = wlanSampleRate(nonHTcfg); % Nominal sample rate in Hz
 
 % Generate baseband NonHT packets separated by idle time
-txWaveform = wlanWaveformGenerator(data,nonHTcfg, NumPackets=numMSDUs,IdleTime=20e-6, ...
-    ScramblerInitialization=scramblerInitialization,...
-    OversamplingFactor=osf);
+txWaveform = wlanWaveformGenerator(data,nonHTcfg, NumPackets=numMSDUs,IdleTime=20e-6, ScramblerInitialization=scramblerInitialization, OversamplingFactor=osf);
 
 %Configure SDR for Transmission
 %If using an SDR, set the transmitter gain parameter (txGain) to reduce transmission quality and impair the received waveform.
