@@ -53,9 +53,8 @@ spectrumScope = spectrumAnalyzer('Method','welch', ...
     'Title',            'Received Baseband Bluetooth Signal Spectrum', ...
     'YLabel',           'Power spectral density');
 
-%-----%set clock 
-format shortg;
-rxTime1= clock;
+%set clock 
+t3 = datetime('now');
 
 % Show power spectral density of the received waveform
 spectrumScope(dataCaptures);
@@ -67,13 +66,13 @@ spectrumScope(dataCaptures);
 pktCount = length(pktStatus);
 disp(['Number of Bluetooth packets detected: ' num2str(pktCount)])
 
-% get the receive time 
-rxTime2= clock;
-diff= rxTime2-rxTime1;
+% get the receive end time 
+t4 = datetime('now');
+dt = between(t3,t4,'time');
 
-fprintf('Receive Time completed at : %f\n',rxTime2);
-fprintf('Receive Time length : %f\n',diff);
-%------------------------
+fprintf('receiving Time started at : %s\n',t3);
+fprintf('receiving Time completed at : %s\n',t4);
+fprintf('receiving Time length : %s\n',dt);
 
 % Get the decoded packet statistics
 displayFlag = true; % set true, to display the decoded packet statistics  
