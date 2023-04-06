@@ -110,8 +110,8 @@ fprintf(fileID, 'receiving Time started at: %s\n', datestr(t3));
 fprintf(fileID, 'receiving Time completed at: %s\n', datestr(t4)); 
 fprintf(fileID, 'receiving Time length: %s\n', char(dt));
 
-fprintf(fileID, 'The total number of detected BR_EDR Bluetooth packets: %f\n',pktCnt)
-fprintf(fileID, 'The total number of Successful decoded BR_EDR Bluetooth packets: %f\n',pktCnt-pktErrCount)
+fprintf(fileID, 'The total number of detected BR_EDR Bluetooth packets: %f\n',pktCount)
+fprintf(fileID, 'The total number of Successful decoded BR_EDR Bluetooth packets: %f\n',pktCount-pktErrCount)
 fprintf(fileID, 'Packet error rate is %f.\n',pktErrRate);
 
 
