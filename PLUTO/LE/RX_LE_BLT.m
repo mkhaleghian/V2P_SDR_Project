@@ -154,6 +154,7 @@ if pktCnt
     fprintf('Packet error rate for %s mode is %f.\n',bleParam.Mode,per);
 else
     fprintf('\n No Bluetooth LE packets were detected.\n')
+    per=1;
 end
 
 fprintf('The total number of detected Bluetooth LE packets: %f\n',pktCnt)
@@ -162,3 +163,27 @@ fprintf('The total number of Bluetooth LE packets for which CRC passes: %f\n',cr
 fprintf('receiving Time started at : %s\n',t3);
 fprintf('receiving Time completed at : %s\n',t4);
 fprintf('receiving Time length : %s\n',dt);
+
+% save results to txt file
+filename = strcat('LE_RX_', datestr(t3,'yyyymmdd_HHMMSS'), '.txt'); % Create filename with start time t3
+fileID = fopen(filename, 'w'); % Open file in write mode
+fprintf(fileID, 'receiving Time started at: %s\n', datestr(t3)); 
+fprintf(fileID, 'receiving Time completed at: %s\n', datestr(t4)); 
+fprintf(fileID, 'receiving Time length: %s\n', char(dt));
+
+fprintf(fileID, 'The total number of detected Bluetooth LE packets: %f\n',pktCnt)
+fprintf(fileID, 'The total number of Bluetooth LE packets for which CRC passes: %f\n',crcCnt)
+fprintf(fileID, 'Packet error rate is %f.\n',per);
+
+
+fclose(fileID);
+
+
+
+
+
+
+
+
+
+
