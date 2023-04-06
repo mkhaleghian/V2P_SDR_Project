@@ -30,16 +30,14 @@ else
 end
 
 % Setup Spectrum viewer
-spectrumScope = spectrumAnalyzer( ...
-    SpectrumType='power-density', ...
+spectrumScope = spectrumAnalyzer( SpectrumType='power-density', ...
     Title='Received Baseband WLAN Signal Spectrum', ...
     YLabel='Power spectral density', ...
     Position=[69 376 800 450]);
 
 % Setup the constellation diagram viewer for equalized WLAN symbols
 refQAM = wlanReferenceSymbols('64QAM');
-constellation = comm.ConstellationDiagram(...
-    Title='Equalized WLAN Symbols',...
+constellation = comm.ConstellationDiagram(Title='Equalized WLAN Symbols',...
     ShowReferenceConstellation=true,...
     ReferenceConstellation=refQAM,...
     Position=[878 376 460 460]);
@@ -124,8 +122,7 @@ osf = 1.5;
 sampleRate = wlanSampleRate(nonHTcfg); % Nominal sample rate in Hz
 
 % Generate baseband NonHT packets separated by idle time
-txWaveform = wlanWaveformGenerator(data,nonHTcfg, ...
-    NumPackets=numMSDUs,IdleTime=20e-6, ...
+txWaveform = wlanWaveformGenerator(data,nonHTcfg, NumPackets=numMSDUs,IdleTime=20e-6, ...
     ScramblerInitialization=scramblerInitialization,...
     OversamplingFactor=osf);
 
@@ -172,35 +169,6 @@ end
 fprintf('Transmit Time started at : %s\n',t1);
 fprintf('Transmit Time completed at : %s\n',t2);
 fprintf('Transmission Time length : %s\n',dt);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
