@@ -10,14 +10,14 @@ if txsim.TransmitOnSDR
     txsim.SDRDeviceName = "Pluto";        % SDR that is used for waveform transmission
     txsim.RunTime = 30;              % Time period to loop waveform in seconds
     txsim.RadioCenterFrequency = 2450000000; % Center frequency in Hz
-    txsim.RadioIdentifier = 'sn:1044739a470b00082500180016e87f71cf';  % Value used to identify radio, for example, IP Address, USB Port, or Serial Number 
+    txsim.RadioIdentifier = 'sn:10447376de0b00170b000e00f589989e9f';  % Value used to identify radio, for example, IP Address, USB Port, or Serial Number 
 end
 
 %Configure the other fields in the txsim structure for LTE downlink waveform generation.
 txsim.RC = "R.4";          % Base RMC configuration, 1.4 MHz bandwidth
 txsim.NCellID = 17;     % Physical layer cell identity
 txsim.NFrame = 700;      % Initial frame number
-txsim.TotFrames = 50;   % Number of frames to generate
+txsim.TotFrames = 25;   % Number of frames to generate
 txsim.NumAntennas = 1; % Number of transmit antennas
 
 
