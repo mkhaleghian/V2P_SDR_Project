@@ -159,9 +159,7 @@ while (searchOffset+minPktLen)<=rxWaveformLen
     end
 
     % Recover L-SIG field bits
-    [recLSIGBits,failCheck] = wlanLSIGRecover( ...
-        nonHT(ind.LSIG(1):ind.LSIG(2),:), ...
-        chanEstLLTF,noiseVarNonHT,chanBW);
+    [recLSIGBits,failCheck] = wlanLSIGRecover( nonHT(ind.LSIG(1):ind.LSIG(2),:), chanEstLLTF,noiseVarNonHT,chanBW);
 
     if failCheck
         fprintf('  L-SIG check fail \n');
@@ -180,8 +178,7 @@ while (searchOffset+minPktLen)<=rxWaveformLen
     end
 
     % Apply CFO correction to the entire packet
-    rxWaveform(pktOffset+(1:rxSamples),:) = frequencyOffset(...
-        rxWaveform(pktOffset+(1:rxSamples),:),sampleRate,-cfoCorrection);
+    rxWaveform(pktOffset+(1:rxSamples),:) = frequencyOffset(rxWaveform(pktOffset+(1:rxSamples),:),sampleRate,-cfoCorrection);
 
     % Create a receive Non-HT config object
     rxNonHTcfg = wlanNonHTConfig;
@@ -193,9 +190,7 @@ while (searchOffset+minPktLen)<=rxWaveformLen
 
     % Recover PSDU bits using transmitted packet parameters and channel
     % estimates from L-LTF
-    [rxPSDU,eqSym] = wlanNonHTDataRecover(rxWaveform(pktOffset+...
-        (indNonHTData(1):indNonHTData(2)),:), ...
-        chanEstLLTF,noiseVarNonHT,rxNonHTcfg);
+    [rxPSDU,eqSym] = wlanNonHTDataRecover(rxWaveform(pktOffset+(indNonHTData(1):indNonHTData(2)),:), chanEstLLTF,noiseVarNonHT,rxNonHTcfg);
 
     constellation(reshape(eqSym,[],1)); % Current constellation
     release(constellation);
@@ -252,8 +247,7 @@ while (searchOffset+minPktLen)<=rxWaveformLen
         fprintf('    Number of samples in packet: %d\n\n',rxSamples);
 
         fprintf('  EVM:\n');
-        fprintf('    EVM peak: %0.3f%%  EVM RMS: %0.3f%%\n\n', ...
-            evm.Peak,evm.RMS);
+        fprintf('    EVM peak: %0.3f%%  EVM RMS: %0.3f%%\n\n', evm.Peak,evm.RMS);
 
         fprintf('  Decoded MAC Sequence Control field contents:\n');
         fprintf('    Sequence number: %d\n\n',packetSeq(pktInd));
@@ -346,8 +340,7 @@ if ~(isempty(fineTimingOffset) || isempty(pktOffset))
 
         % Perform bit error rate (BER) calculation on reordered data
         bitErrorRate = comm.ErrorRate;
-        err = bitErrorRate(double(rxData(:)), ...
-            txDataBits(1:length(reshape(rxData,[],1))));
+        err = bitErrorRate(double(rxData(:)), txDataBits(1:length(reshape(rxData,[],1))));
         fprintf('  \nBit Error Rate (BER):\n');
         fprintf('          Bit Error Rate (BER) = %0.5f\n',err(1));
         fprintf('          Number of bit errors = %d\n',err(2));
