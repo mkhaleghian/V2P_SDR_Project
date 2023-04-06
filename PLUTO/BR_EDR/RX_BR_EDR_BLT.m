@@ -104,3 +104,17 @@ end
 release(sigSrc);
 disp('Receiver stopped.');
 
+filename = strcat('BR_EDR_BLT_RX_', datestr(t3,'yyyymmdd_HHMMSS'), '.txt'); % Create filename with start time t3
+fileID = fopen(filename, 'w'); % Open file in write mode
+fprintf(fileID, 'receiving Time started at: %s\n', datestr(t3)); 
+fprintf(fileID, 'receiving Time completed at: %s\n', datestr(t4)); 
+fprintf(fileID, 'receiving Time length: %s\n', char(dt));
+
+fprintf(fileID, 'The total number of detected BR_EDR Bluetooth packets: %f\n',pktCnt)
+fprintf(fileID, 'The total number of Successful decoded BR_EDR Bluetooth packets: %f\n',pktCnt-pktErrCount)
+fprintf(fileID, 'Packet error rate is %f.\n',pktErrRate);
+
+
+fclose(fileID);
+
+
