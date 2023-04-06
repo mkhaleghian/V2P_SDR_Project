@@ -380,10 +380,10 @@ filename = strcat('WLAN_RX_', datestr(t3,'yyyymmdd_HHMMSS'), '.txt'); % Create f
 fileID = fopen(filename, 'w'); % Open file in write mode
 fprintf(fileID, 'receiving Time started at: %s\n', datestr(t3)); 
 fprintf(fileID, 'receiving Time completed at: %s\n', datestr(t4)); 
-fprintf(fileID,'receiving Time length: %s\n', char(dt));
+fprintf(fileID, 'receiving Time length: %s\n', char(dt));
 
 fprintf(fileID, 'Bit Error Rate (BER) = %0.5f\n',err(1));
-fprintf('Number of bit errors = %d\n',err(2));
-fprintf('Number of transmitted bits = %d\n',length(txDataBits));
+fprintf(fileID, 'Number of bit errors = %d\n',err(2));
+fprintf(fileID, 'Number of transmitted bits = %d\n',length(txDataBits));
 
 fclose(fileID);
