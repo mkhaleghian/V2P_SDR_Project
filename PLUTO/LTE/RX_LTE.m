@@ -98,10 +98,8 @@ samplesPerFrame = 10e-3*rxsim.RadioSampleRate; % LTE frame period is 10 ms
 
 
 %Perform LTE receiver processing.
-%set clock 
-format shortg;
-%rxTime1= clock;
 t3 = datetime('now');
+
 % Initialize counter variables
 TotalCnt = 0;
 CorrectCnt = 0;
@@ -246,9 +244,8 @@ for i = 1:rxsim.NumCaptures
     end
 end
 
-%rxTime2= clock;
+
 t4 = datetime('now');
-%diff= rxTime2-rxTime1;
 dt = between(t3,t4,'time');
 
 
