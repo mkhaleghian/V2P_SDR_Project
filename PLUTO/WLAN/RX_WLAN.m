@@ -17,9 +17,83 @@ elseif strcmpi(channel,"GaussianNoise")
 end
 
 
+%%%%%%%%%%%%%%%%%%From TX_WLAN.m%%%%%%%%%%%%%%%%%%
+%Transmitted images
+%Input an image file and convert to binary stream
+fileTx = 'UTC.png';                              % Image file name
+fData = imread(fileTx);                          % Read image data from file
+scale = .2;                                     % Image scaling factor
+origSize = size(fData);                          % Original input image size
+scaledSize = max(floor(scale.*origSize(1:2)),1); % Calculate new image size
+heightIx = min(round(((1:scaledSize(1))-0.5)./scale+0.5),origSize(1));
+widthIx = min(round(((1:scaledSize(2))-0.5)./scale+0.5),origSize(2));
+fData = fData(heightIx,widthIx,:);               % Resize image
+imsize = size(fData);                            % Store new image size
+txImage = fData(:);
+
+
+
+
+
+
+
+%Fragment Transmit Data
+%Split the data stream (txImage) into smaller transmit units (MSDUs) of size msduLength. Then, create an MPDU for each transmit unit using the wlanMACFrame function. Each call to this function creates an MPDU corresponding to the given MSDU and the frame configuration object. Next, create the frame configuration object using wlanMACFrameConfig to configure the sequence number of the MPDU. All the MPDUs are then sequentially passed to the physical layer for transmission.
+%To ensure that the MSDU size of the transmission does not exceed the standard-specified maximum, set the msduLength field to 2304 bytes. To make all MPDUs the same size, append zeros to the data in the last MPDU. 
+msduLength = 2304; % MSDU length in bytes
+numMSDUs = ceil(length(txImage)/msduLength);
+padZeros = msduLength-mod(length(txImage),msduLength);
+txData = [txImage;zeros(padZeros,1)];
+txDataBits = double(reshape(de2bi(txData, 8)',[],1));
+
+% Divide input data stream into fragments
+bitsPerOctet = 8;
+data = zeros(0,1);
+
+for i=0:numMSDUs-1
+
+    % Extract image data (in octets) for each MPDU
+    frameBody = txData(i*msduLength+1:msduLength*(i+1),:);
+
+    % Create MAC frame configuration object and configure sequence number
+    cfgMAC = wlanMACFrameConfig(FrameType='Data',SequenceNumber=i);
+
+    % Generate MPDU
+    [psdu, lengthMPDU]= wlanMACFrame(frameBody,cfgMAC,OutputFormat='bits');
+
+    % Concatenate PSDUs for waveform generation
+    data = [data; psdu]; %#ok<AGROW>
+
+end
+
+
+
+
+%Generate 802.11a Baseband WLAN Signal
+%Synthesize a non-HT waveform using the wlanWaveformGenerator function with a non-HT format configuration object created by the wlanNonHTConfig object. In this example, the configuration object has a 20 MHz bandwidth, one transmit antenna and 64QAM rate 2/3 (MCS 6).
+nonHTcfg = wlanNonHTConfig;       % Create packet configuration
+nonHTcfg.MCS = 6;                 % Modulation: 64QAM Rate: 2/3
+nonHTcfg.NumTransmitAntennas = 1; % Number of transmit antenna
+chanBW = nonHTcfg.ChannelBandwidth;
+nonHTcfg.PSDULength = lengthMPDU; % Set the PSDU length
+%Initialize the scrambler with a random integer for each packet.
+scramblerInitialization = randi([1 127],numMSDUs,1);
+%Set the oversampling factor to 1.5 to generate the waveform at 30 MHz for transmission.
+osf = 1.5;
+
+sampleRate = wlanSampleRate(nonHTcfg); % Nominal sample rate in Hz
+
+% Generate baseband NonHT packets separated by idle time
+txWaveform = wlanWaveformGenerator(data,nonHTcfg, ...
+    NumPackets=numMSDUs,IdleTime=20e-6, ...
+    ScramblerInitialization=scramblerInitialization,...
+    OversamplingFactor=osf);
+
 %If using an SDR, create an sdrReceiver object using the sdrrx function. Set the center frequency, sample rate, and output data type to the corresponding properties of the sdrReceiver object. 
 if strcmpi(channel,"OverTheAir")
     sdrReceiver = sdrrx(deviceName);
+    sdrTransmitter.CenterFrequency = wlanChannelFrequency(channelNumber,frequencyBand);
+    sdrTransmitter.BasebandSampleRate = sampleRate*osf;
     sdrReceiver.BasebandSampleRate = sdrTransmitter.BasebandSampleRate;
     sdrReceiver.CenterFrequency = sdrTransmitter.CenterFrequency;
     sdrReceiver.OutputDataType = 'double';
@@ -45,8 +119,8 @@ end
 
 %Show the power spectral density of the received waveform.
 spectrumScope.SampleRate = sampleRate*osf;
-spectrumScope(rxWaveform);
-release(spectrumScope);
+%spectrumScope(rxWaveform);
+%release(spectrumScope);
 
 %%%%%%%Receiver Processing 
 %Design a rate conversion filter for resampling the waveform to the nominal baseband rate for receiver processing using the designMultirateFIR function. 
@@ -192,8 +266,8 @@ while (searchOffset+minPktLen)<=rxWaveformLen
     % estimates from L-LTF
     [rxPSDU,eqSym] = wlanNonHTDataRecover(rxWaveform(pktOffset+(indNonHTData(1):indNonHTData(2)),:), chanEstLLTF,noiseVarNonHT,rxNonHTcfg);
 
-    constellation(reshape(eqSym,[],1)); % Current constellation
-    release(constellation);
+    %constellation(reshape(eqSym,[],1)); % Current constellation
+    %release(constellation);
 
     refSym = wlanClosestReferenceSymbol(eqSym,rxNonHTcfg);
     [evm.RMS,evm.Peak] = evmCalculator(refSym,eqSym);
@@ -276,19 +350,7 @@ if strcmpi(channel,"OverTheAir")
     release(sdrReceiver);
 end
 
-%%%%%%%%%%%%%%%%%%From TX_WLAN.m%%%%%%%%%%%%%%%%%%
-%Transmitted images
-%Input an image file and convert to binary stream
-fileTx = 'UTC.png';                              % Image file name
-fData = imread(fileTx);                          % Read image data from file
-scale = 1;                                     % Image scaling factor
-origSize = size(fData);                          % Original input image size
-scaledSize = max(floor(scale.*origSize(1:2)),1); % Calculate new image size
-heightIx = min(round(((1:scaledSize(1))-0.5)./scale+0.5),origSize(1));
-widthIx = min(round(((1:scaledSize(2))-0.5)./scale+0.5),origSize(2));
-fData = fData(heightIx,widthIx,:);               % Resize image
-imsize = size(fData);                            % Store new image size
-txImage = fData(:);
+
 
 
 msduLength = 2304; % MSDU length in bytes
