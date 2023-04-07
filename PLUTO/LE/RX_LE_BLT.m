@@ -171,8 +171,8 @@ fprintf(fileID, 'receiving Time started at: %s\n', datestr(t3));
 fprintf(fileID, 'receiving Time completed at: %s\n', datestr(t4)); 
 fprintf(fileID, 'receiving Time length: %s\n', char(dt));
 
-fprintf(fileID, 'The total number of detected Bluetooth LE packets: %f\n',pktCnt)
-fprintf(fileID, 'The total number of Bluetooth LE packets for which CRC passes: %f\n',crcCnt)
+fprintf(fileID, 'The total number of detected Bluetooth LE packets: %f\n',pktCnt);
+fprintf(fileID, 'The total number of Bluetooth LE packets for which CRC passes: %f\n',crcCnt);
 fprintf(fileID, 'Packet error rate is %f.\n',per);
 
 
