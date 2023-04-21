@@ -64,7 +64,8 @@ release(spectrumScope);
 if txsim.TransmitOnSDR
     % Scale the signal for better power output and convert to int16, which
     % is the native format for the SDR hardware.
-    powerScaleFactor = 1.5;
+    %defult was 1.5
+    powerScaleFactor = 2.0;
     eNodeBOutput = eNodeBOutput.*(1./max(abs(eNodeBOutput))*powerScaleFactor);
     eNodeBOutput = int16(eNodeBOutput*2^15);
 
