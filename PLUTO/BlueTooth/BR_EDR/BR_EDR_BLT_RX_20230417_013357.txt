@@ -1,0 +1,22 @@
+receiving Time started at: 17-Apr-2023 01:33:57
+receiving Time completed at: 17-Apr-2023 01:34:00
+receiving Time length: 0h 0m 3.6099s
+The total number of detected BR_EDR Bluetooth packets: 4.000000
+
+
+
+Number of Bluetooth packets detected: 4
+receiving Time started at : 17-Apr-2023 01:33:57
+receiving Time completed at : 17-Apr-2023 01:34:00
+receiving Time length : 0h 0m 3.6099s
+Decoded Bluetooth packet(s) information: 
+ 
+         LAP         PacketType    LogicalTransportAddress    HeaderControlBits    PayloadLength        LLID        FlowIndicator    PacketStatus
+    _____________    __________    _______________________    _________________    _____________    ____________    _____________    ____________
+
+    {24×1 double}     {'FHS'}           {3×1 double}            {3×1 double}            18          {2×1 double}          0          {'Success'} 
+    {24×1 double}     {'FHS'}           {3×1 double}            {3×1 double}            18          {2×1 double}          0          {'Success'} 
+    {24×1 double}     {'FHS'}           {3×1 double}            {3×1 double}            18          {2×1 double}          0          {'Success'} 
+    {24×1 double}     {'FHS'}           {3×1 double}            {3×1 double}            18          {2×1 double}          0          {'Success'} 
+
+Simulated Mode: BR, Packet error rate: 0

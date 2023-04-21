@@ -25,7 +25,7 @@ bbSymbolRate = 1e6; % 1 MSps
 
  connectedRadios = findPlutoRadio; % Discover ADALM-PLUTO radio(s) connected to your computer
  radioID = connectedRadios(1).RadioID;    
- rxCenterFrequency = 2.45e9;  % In Hz, choose between 2.402e9 to 2.480e9 with 1e6 spacing
+ rxCenterFrequency = 2.4e9;  % In Hz, choose between 2.402e9 to 2.480e9 with 1e6 spacing
  bbSampleRate = bbSymbolRate * cfg.SamplesPerSymbol;
 
     sigSrc = sdrrx('Pluto',...
@@ -111,8 +111,8 @@ fprintf(fileID, 'receiving Time completed at: %s\n', datestr(t4));
 fprintf(fileID, 'receiving Time length: %s\n', char(dt));
 
 fprintf(fileID, 'The total number of detected BR_EDR Bluetooth packets: %f\n',pktCount);
-fprintf(fileID, 'The total number of Successful decoded BR_EDR Bluetooth packets: %f\n',pktCount-pktErrCount);
-fprintf(fileID, 'Packet error rate is %f.\n',pktErrRate);
+%fprintf(fileID, 'The total number of Successful decoded BR_EDR Bluetooth packets: %f\n',(pktCount-pktErrCount));
+%fprintf(fileID, 'Packet error rate is %f.\n',pktErrRate);
 
 
 fclose(fileID);

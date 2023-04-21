@@ -36,7 +36,7 @@ cfgDLFRC.BandwidthParts = {bwp};
 %% Synchronization Signals Burst
 ssburst = nrWavegenSSBurstConfig;
 ssburst.Enable = true;
-ssburst.Power = 0;
+ssburst.Power = 10;
 ssburst.BlockPattern = 'Case B';
 ssburst.TransmittedBlocks = [1 0 0 0];
 ssburst.Period = 10;
@@ -83,7 +83,7 @@ cfgDLFRC.SearchSpaces = {searchspace};
 pdcch = nrWavegenPDCCHConfig;
 pdcch.Enable = false;
 pdcch.Label = 'PDCCH1';
-pdcch.Power = 0;
+pdcch.Power = 10;
 pdcch.BandwidthPartID = 1;
 pdcch.SearchSpaceID = 1;
 pdcch.AggregationLevel = 1;
@@ -105,7 +105,7 @@ cfgDLFRC.PDCCH = {pdcch};
 pdsch1 = nrWavegenPDSCHConfig;
 pdsch1.Enable = true;
 pdsch1.Label = 'Full-band PDSCH sequence';
-pdsch1.Power = 0;
+pdsch1.Power = 10;
 pdsch1.BandwidthPartID = 1;
 pdsch1.Modulation = '64QAM';
 pdsch1.NumLayers = 1;
@@ -312,7 +312,7 @@ release(spectrum);
 
 %% Transmit waveform over the air
 plutoTx = comm.SDRTxPluto(RadioID='usb:0');
-plutoTx.CenterFrequency = 3400000000;
+plutoTx.CenterFrequency = 3.4e9;
 plutoTx.Gain = -10;
 plutoTx.BasebandSampleRate = Fs;
 plutoTx.ShowAdvancedProperties = true;
@@ -322,6 +322,6 @@ plutoTx.FrequencyCorrection = 0;
 transmitRepeat(plutoTx, waveform);
 
 % Stop transmission:
-pause(30);
+pause(60);
 release(plutoTx);
 fprintf('Transmission stopped.\n')

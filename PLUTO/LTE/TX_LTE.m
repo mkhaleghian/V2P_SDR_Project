@@ -8,7 +8,7 @@ txsim.TransmitOnSDR = true;
 
 if txsim.TransmitOnSDR
     txsim.SDRDeviceName = "Pluto";        % SDR that is used for waveform transmission
-    txsim.RunTime = 50;              % Time period to loop waveform in seconds
+    txsim.RunTime = 60;              % Time period to loop waveform in seconds
     txsim.RadioCenterFrequency = 7e7; % Center frequency in Hz
     txsim.RadioIdentifier = 'sn:1044739a470b00082500180016e87f71cf';  % Value used to identify radio, for example, IP Address, USB Port, or Serial Number 
 end
@@ -64,7 +64,7 @@ release(spectrumScope);
 if txsim.TransmitOnSDR
     % Scale the signal for better power output and convert to int16, which
     % is the native format for the SDR hardware.
-    powerScaleFactor = 0.7;
+    powerScaleFactor = 1.5;
     eNodeBOutput = eNodeBOutput.*(1./max(abs(eNodeBOutput))*powerScaleFactor);
     eNodeBOutput = int16(eNodeBOutput*2^15);
 

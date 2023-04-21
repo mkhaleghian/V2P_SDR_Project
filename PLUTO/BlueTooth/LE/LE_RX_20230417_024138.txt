@@ -1,0 +1,6 @@
+receiving Time started at: 17-Apr-2023 02:41:38
+receiving Time completed at: 17-Apr-2023 02:42:02
+receiving Time length: 0h 0m 23.339s
+The total number of detected Bluetooth LE packets: 191.000000
+The total number of Bluetooth LE packets for which CRC passes: 0.000000
+Packet error rate is 1.000000.

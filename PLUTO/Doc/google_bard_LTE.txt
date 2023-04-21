@@ -1,0 +1,28 @@
+The maximum transition distance for the wave generated and transmitted using the code is infinite. This is because the code generates an LTE waveform with a continuous-time Fourier transform (CTFT), which means that the spectrum of the signal is continuous. This means that the signal can be transmitted over any distance without any loss of fidelity.
+
+However, in practice, there are some limitations that will affect the maximum transition distance. One limitation is the accuracy of the CTFT. The CTFT is an approximation of the true spectrum of the signal, and the accuracy of the approximation will depend on the number of samples used to compute the CTFT. If the number of samples is too small, the approximation will be inaccurate, and this could lead to some loss of fidelity in the transmitted signal.
+
+Another limitation is the frequency response of the transmission medium. The transmission medium will attenuate some frequencies more than others, and this will affect the spectrum of the transmitted signal. If the attenuation is too high, some frequencies may be completely attenuated, and this could lead to some loss of fidelity in the transmitted signal.
+
+Finally, the maximum transition distance will also depend on the power of the transmitted signal. The higher the power, the further the signal will travel before it is attenuated to an unacceptable level.
+
+In general, the maximum transition distance for the wave generated and transmitted using the code will be limited by the accuracy of the CTFT, the frequency response of the transmission medium, and the power of the transmitted signal.
+
+
+
+****How to strengthen the power of the trenasmitted signal?
+There are a few ways to strengthen the power of the transmitted signal in the above code. One way is to increase the amplitude of the signal. This can be done by multiplying the signal by a constant value. Another way to strengthen the power of the signal is to increase the number of transmit antennas. This is because the signal will be received with a higher signal-to-noise ratio if it is received from multiple antennas. Finally, the power of the signal can also be increased by increasing the transmission power. However, this should be done with caution, as it can also increase the interference with other signals.
+
+Here are some specific ways to strengthen the power of the transmitted signal in the above code:
+
+    Increase the value of the powerScaleFactor variable.
+    Increase the number of transmit antennas by changing the NumAntennas variable.
+    Increase the transmission power by changing the txsim.RadioPower variable.
+
+It is important to note that increasing the power of the transmitted signal can also increase the interference with other signals. Therefore, it is important to use caution when increasing the power of the transmitted signal.
+
+
+-------------------------------------------------\
+The maximum transition length for the wave generated and transmitted using the code is 10 ms. This is because the code generates an LTE waveform with a frame duration of 10 ms. The transition between frames is accomplished by linearly interpolating between the samples of the previous and next frames. This means that the transition length is equal to the frame duration, or 10 ms.
+
+If you need a longer transition length, you can either increase the frame duration or use a different transition method. For example, you could use a cosine roll-off transition, which would give you a smoother transition at the expense of some bandwidth

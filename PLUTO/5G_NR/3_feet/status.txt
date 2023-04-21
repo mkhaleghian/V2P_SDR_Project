@@ -1,0 +1,25 @@
+## Establishing connection to hardware. This process can take several seconds.
+EVM stats for BWP idx : 1
+PDSCH RMS EVM, Peak EVM, slot 1: 108.165 703.909%
+PDSCH RMS EVM, Peak EVM, slot 2: 106.613 870.094%
+PDSCH RMS EVM, Peak EVM, slot 3: 112.637 800.823%
+PDSCH RMS EVM, Peak EVM, slot 4: 100.724 846.607%
+PDSCH RMS EVM, Peak EVM, slot 5: 90.371 672.461%
+PDSCH RMS EVM, Peak EVM, slot 6: 104.259 682.441%
+PDSCH RMS EVM, Peak EVM, slot 7: 100.321 719.531%
+PDSCH RMS EVM, Peak EVM, slot 8: 110.884 924.113%
+PDSCH RMS EVM, Peak EVM, slot 9: 108.424 1045.769%
+PDSCH RMS EVM, Peak EVM, slot 10: 88.570 602.258%
+PDSCH RMS EVM, Peak EVM, slot 11: 88.714 879.525%
+PDSCH RMS EVM, Peak EVM, slot 12: 108.731 1118.011%
+PDSCH RMS EVM, Peak EVM, slot 13: 90.818 586.443%
+PDSCH RMS EVM, Peak EVM, slot 14: 100.164 915.856%
+PDSCH RMS EVM, Peak EVM, slot 15: 94.319 656.481%
+PDSCH RMS EVM, Peak EVM, slot 16: 85.237 574.708%
+PDSCH RMS EVM, Peak EVM, slot 17: 97.700 693.286%
+PDSCH RMS EVM, Peak EVM, slot 18: 100.676 598.727%
+PDSCH RMS EVM, Peak EVM, slot 19: 102.035 703.090%
+PDSCH RMS EVM, Peak EVM, slot 21: 82.717 530.885%
+Averaged RMS EVM frame 0: 100.295%
+Averaged overall PDSCH RMS EVM: 100.295%
+Overall PDSCH Peak EVM = 1118.0114%
