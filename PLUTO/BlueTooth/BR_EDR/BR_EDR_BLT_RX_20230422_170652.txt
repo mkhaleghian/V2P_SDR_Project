@@ -1,0 +1,4 @@
+receiving Time started at: 22-Apr-2023 17:06:52
+receiving Time completed at: 22-Apr-2023 17:06:55
+receiving Time length: 0h 0m 3.3935s
+The total number of detected BR_EDR Bluetooth packets: 0.000000

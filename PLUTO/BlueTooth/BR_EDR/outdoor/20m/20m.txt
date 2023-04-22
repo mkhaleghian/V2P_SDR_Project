@@ -1,0 +1,14 @@
+## Establishing connection to hardware. This process can take several seconds.
+Number of Bluetooth packets detected: 1
+receiving Time started at : 22-Apr-2023 17:22:34
+receiving Time completed at : 22-Apr-2023 17:22:38
+receiving Time length : 0h 0m 3.9057s
+Decoded Bluetooth packet(s) information: 
+ 
+         LAP         PacketType    LogicalTransportAddress    HeaderControlBits    PayloadLength        LLID        FlowIndicator    PacketStatus
+    _____________    __________    _______________________    _________________    _____________    ____________    _____________    ____________
+
+    {24×1 double}     {'FHS'}           {3×1 double}            {3×1 double}            18          {2×1 double}          0            {'Fail'}  
+
+Simulated Mode: BR, Packet error rate: 1
+Receiver stopped.
