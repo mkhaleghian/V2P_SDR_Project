@@ -37,7 +37,17 @@ captureDuration = milliseconds(10)*(framesToCapture+1); % Increase capture frame
 
 %% Initiate Waveform Capture
 
+
+%Perform 5G receiver processing.
+t3 = datetime('now');
 %Initiate a capture of the 5G NR waveform transmitted by the app. 
+
+t4 = datetime('now');
+dt = between(t3,t4,'time');
+
+
+
+
 
 rxWaveform = capture(rx,captureDuration);
 
@@ -83,4 +93,10 @@ cfg.CorrectFineFO = true;
 [evmInfo,eqSym,refSym] = hNRDownlinkEVM(cfgDL,rxWaveform,cfg);
 
 
-
+% save results to txt file
+filename = strcat('5G_RX_', datestr(t3,'yyyymmdd_HHMMSS'), '.txt'); % Create filename with start time t3
+fileID = fopen(filename, 'w'); % Open file in write mode
+fprintf(fileID, 'receiving Time started at: %s\n', datestr(t3)); 
+fprintf(fileID, 'receiving Time completed at: %s\n', datestr(t4));
+fprintf(fileID, 'receiving Time length: %s\n', char(dt));
+fclose(fileID);

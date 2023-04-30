@@ -1,6 +1,0 @@
-receiving Time started at: 22-Apr-2023 16:14:13
-receiving Time completed at: 22-Apr-2023 16:14:47
-receiving Time length: 0h 0m 33.814s
-The total number of LTE frames: 50.000000
-The total number of successful decoded LTE frames: 0.000000
-Frame error rate is 1.000000.
