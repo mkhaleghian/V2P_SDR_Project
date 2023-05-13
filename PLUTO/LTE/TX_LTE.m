@@ -9,14 +9,14 @@ txsim.TransmitOnSDR = true;
 if txsim.TransmitOnSDR
     txsim.SDRDeviceName = "Pluto";        % SDR that is used for waveform transmission
     txsim.RunTime = 60;              % Time period to loop waveform in seconds
-    txsim.RadioCenterFrequency = 7e7; % Center frequency in Hz
+    txsim.RadioCenterFrequency = 2.4e9; % Center frequency in Hz
     txsim.RadioIdentifier = 'sn:1044739a470b00082500180016e87f71cf';  % Value used to identify radio, for example, IP Address, USB Port, or Serial Number 
 end
 
 %Configure the other fields in the txsim structure for LTE downlink waveform generation.
 txsim.RC = "R.4";          % Base RMC configuration, 1.4 MHz bandwidth
 txsim.NCellID = 17;     % Physical layer cell identity
-txsim.NFrame = 700;      % Initial frame number
+txsim.NFrame = 300;      % Initial frame number
 txsim.TotFrames = 25;   % Number of frames to generate
 txsim.NumAntennas = 1; % Number of transmit antennas
 
@@ -119,15 +119,16 @@ if txsim.TransmitOnSDR
     fprintf("Starting transmission at Fs = %g MHz\n",txsim.SamplingRate/1e6)    
    
     t1 = datetime('now');
-    
+    count = 0;
     currentTime = 0;
     try
         while currentTime<txsim.RunTime
             for n = 1:numFrames
                 bufferUnderflow = sdrTransmitter(squeeze(txFrame(:,n,:)));
-%                 if bufferUnderflow
-%                     warning("Dropped samples.")
-%                 end
+                count = count + 1;
+                 if bufferUnderflow
+                    warning("Dropped samples.")
+                 end
             end
             currentTime = currentTime+numFrames*10e-3; % One frame is 10 ms
         end
