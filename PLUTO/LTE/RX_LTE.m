@@ -9,7 +9,7 @@ if rxsim.ReceiveOnSDR
     rxsim.SDRDeviceName = "Pluto";        % SDR that is used for waveform reception
     rxsim.RadioIdentifier = 'sn:1044739a470b00082500180016e87f71cf';     % Value used to identify radio, for example, IP address, USB port, or serial number
     rxsim.RadioSampleRate = 1.92e6;      % Configured for 1.92e6 Hz capture bandwidth
-    rxsim.RadioCenterFrequency = 2.4e9; % Center frequency in Hz
+    rxsim.RadioCenterFrequency = 3.8e9; % Center frequency in Hz
     rxsim.FramesPerCapture = 10;     % Number of contiguous LTE frames to capture
     rxsim.NumCaptures = 1;          % Number of captures for the SDR to perform
     rxsim.NumAntennas = 1;          % Number of receive antennas
