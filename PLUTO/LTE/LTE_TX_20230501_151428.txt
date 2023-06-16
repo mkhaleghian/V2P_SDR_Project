@@ -1,3 +1,0 @@
-Transmit Time started at: 01-May-2023 15:14:28
-Transmit Time completed at: 01-May-2023 15:15:29
-Transmission Time length: 0h 1m 0.97966s

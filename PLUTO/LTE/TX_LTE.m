@@ -8,7 +8,7 @@ txsim.TransmitOnSDR = true;
 
 if txsim.TransmitOnSDR
     txsim.SDRDeviceName = "Pluto";        % SDR that is used for waveform transmission
-    txsim.RunTime = 60;              % Time period to loop waveform in seconds
+    txsim.RunTime = 20;              % Time period to loop waveform in seconds
     txsim.RadioCenterFrequency = 2.4e9; % Center frequency in Hz
     txsim.RadioIdentifier = 'sn:1044739a470b00082500180016e87f71cf';  % Value used to identify radio, for example, IP Address, USB Port, or Serial Number 
 end
@@ -117,7 +117,7 @@ end
 %%%%%%%%%%%%%Transmission Using SDR Hardware
 if txsim.TransmitOnSDR
     fprintf("Starting transmission at Fs = %g MHz\n",txsim.SamplingRate/1e6)    
-   
+    n=0; 
     t1 = datetime('now');
     count = 0;
     currentTime = 0;
